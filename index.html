@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLSoft</title>
+<meta name="description" content="CLSoft: app Android indipendenti.">
+<link rel="icon" href="clsoft-logo.png">
+<style>
+  @font-face { font-family: "Chakra Petch"; src: url("catalogo/fonts/chakrapetch-medium.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Chakra Petch"; src: url("catalogo/fonts/chakrapetch-bold.ttf") format("truetype"); font-weight: 700; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Chakra Petch", system-ui, sans-serif; font-weight: 500; color: #e9eaec;
+    background: radial-gradient(120% 60% at 50% 0%, #1B4B75 0%, #152238 45%, #0A0C10 100%) fixed;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 32px 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 700; letter-spacing: .02em; }
+  .brand img { width: 84px; height: auto; }
+  p.sub { color: #9aa0aa; margin: 10px 0 32px; text-align: center; }
+  .links { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 380px; }
+  .links a {
+    display: block; padding: 18px 22px; border-radius: 18px; background: #1a1d23; border: 1px solid #2a2e37;
+    color: #e9eaec; text-decoration: none; font-size: 18px; border-left: 4px solid #FF8A2A;
+    box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.4);
+  }
+  .links a small { display: block; color: #9aa0aa; font-size: 14px; margin-top: 4px; }
+  .links a:hover, .links a:focus { border-color: #FF8A2A; }
+  footer { margin-top: 36px; color: #9aa0aa; font-size: 14px; text-align: center; }
+  footer a { color: #FF8A2A; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="clsoft-logo.png" alt=""><span>CLSoft</span></div>
+  <p class="sub">App Android indipendenti</p>
+  <nav class="links">
+    <a href="catalogo/">Catalogo delle app<small>Tutte le app CLSoft</small></a>
+    <a href="privacy/">Informativa sulla privacy<small>Generale e app per app</small></a>
+  </nav>
+  <footer>Contatti: <a href="mailto:clsoft73@gmail.com">clsoft73@gmail.com</a></footer>
+</body>
+</html>
