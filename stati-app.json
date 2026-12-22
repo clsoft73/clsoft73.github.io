@@ -43,6 +43,20 @@
                     "descrizione":  "Bubbles è un rompicapo sottomarino da giocare con un dito: ogni bolla ha una freccia e, quando la tocchi, parte nella sua direzione. Se incontra una bolla dello stesso colore la fa scoppiare e prosegue; se è di un altro colore si ferma e le gira la freccia di 90°. Svuota la griglia con meno tocchi possibile.\n\n• 20 livelli di difficoltà crescente, dalla griglia 4×4 alla 7×7\n• Par, stelle e punteggio: meno tocchi usi, più punti prendi\n• Tempo a disposizione per ogni livello, e dopo il 20° si riparte con il tempo dimezzato\n• Bonus quando un solo colpo svuota una riga o una colonna intera\n• Due bolle gemelle che pulsano e si scambiano di posto: se ne fai sparire una, sparisce anche l\u0027altra\n• Classifica locale delle migliori partite\n• Fondali marini diversi a ogni livello, pesci, alghe e suoni subacquei\n• 10 lingue\n\nGratis: i livelli da 1 a 3. Con un breve video sblocchi tutti i livelli per 24 ore, senza annunci tra un livello e l\u0027altro. A tempo scaduto, una volta per partita, puoi continuare guardando un video.\n\nUn gioco di bolle rilassante e un puzzle di logica per allenare la mente: si gioca offline, senza internet, dove vuoi e quando vuoi.\n\nNessun account e nessun server: classifica e progressi restano sul tuo dispositivo."
                 },
                 {
+                    "nome":  "Celluna",
+                    "pacchetto":  "net.iappscl.celluna",
+                    "stato":  "IN_SVILUPPO",
+                    "breve":  "",
+                    "descrizione":  ""
+                },
+                {
+                    "nome":  "Clausa",
+                    "pacchetto":  "net.iappscl.clausa",
+                    "stato":  "IN_SVILUPPO",
+                    "breve":  "",
+                    "descrizione":  ""
+                },
+                {
                     "nome":  "Darsena",
                     "pacchetto":  "net.iappscl.darsena",
                     "stato":  "TEST_IN_CORSO",
@@ -83,6 +97,13 @@
                     "stato":  "PUBBLICATA",
                     "breve":  "Rompi muri futuristici con catene di colore, colpi al plasma, laser e droni.",
                     "descrizione":  "Future Bricks è uno spaccamattoni d\u0027azione ambientato in una città del futuro, tra smog, fari e grattacieli in rovina. Muovi la racchetta, lancia la pallina e sfonda muri di mattoni in 3D: ma qui ogni colpo conta di più.\n\n• Catene di colore: la pallina prende il colore dell\u0027ultimo mattone rotto; colpisci un mattone dello stesso colore e salta in aria tutta la macchia collegata\n• Colpo al plasma: spingi il dito in alto proprio quando arriva la pallina e attraversa quattro mattoni, anche l\u0027acciaio\n• Laser: prendi una cella di energia e la racchetta spara da sola per qualche secondo\n• Nemici strani: occhi meccanici, meduse di plasma, caccia, bombardieri, sciami e anelli rotanti che sparano alla racchetta\n• Varianti di muro: file che scorrono, portali, un buco nero che curva i tiri e il blackout, in cui vedi solo vicino alla pallina\n• Il mosaico: raccogli i cocci che cadono per costruire una barriera che salva una pallina\n• Mattoni speciali: nuclei che ricolorano i vicini, capsule che liberano altre palline, blocchi rinforzati e acciaio\n• 5 mondi da 12 muri: Nebulosa, Orbita, Plasma, Supernova e Vuoto, ognuno con la sua città e le sue luci\n• Muro del giorno: uguale per tutti, con la serie di giorni; e il Senza fine, con il muro che scende\n• Esplosioni piene di luce, mattoni in 3D, città animate con veicoli volanti e pioggia\n• Musica elettronica sempre diversa: synthwave, techno, trance, drum\u0027n\u0027bass, trap e altro\n• In 10 lingue\n\nGratis e senza acquisti. Un video facoltativo, se vuoi, ti dà una pallina in più o apre subito un mondo.\n\nNessun account e nessun server: stelle, record e serie restano sul tuo dispositivo."
+                },
+                {
+                    "nome":  "Galva",
+                    "pacchetto":  "net.iappscl.galva",
+                    "stato":  "IN_SVILUPPO",
+                    "breve":  "",
+                    "descrizione":  ""
                 },
                 {
                     "nome":  "Gravix",
@@ -169,6 +190,13 @@
                     "descrizione":  "OneTool mette in un\u0027unica app leggera 21 strumenti di tutti i giorni: invece di installare una app per la livella, una per il QR e una per la torcia, li hai tutti in una griglia.\n\nMISURARE\n• Righello sullo schermo e goniometro\n• Livella a bolla\n• Bussola e altimetro\n• Velocimetro con il GPS\n• Convertitore di unità di misura\n\nFOTOCAMERA E LUCE\n• Lente d\u0027ingrandimento e specchio\n• Scanner di codici QR e codici a barre\n• Torcia e lampi di luce\n• Rilevatore di sfarfallio delle luci\n• Battito cardiaco con la fotocamera (solo indicativo, non è un dispositivo medico)\n\nSUONO E TEMPO\n• Fonometro per misurare il rumore in decibel\n• Cronometro, timer e metronomo\n\nUTILITÀ\n• Calcolatrice\n• Generatore di codici QR\n• Generatore di password sicure\n• Rilevatore di metalli con il sensore magnetico\n\nScegli tu cosa vedere: da Impostazioni \u003e Strumenti visibili nascondi quelli che non usi e riordini la griglia.\n\nGratis e senza limiti: livella, righello, bussola con altimetro, lettore QR e torcia. Con un breve video sblocchi per 24 ore tutti gli altri strumenti, la scelta di quelli visibili, la lingua e il tema.\n\nUn kit di strumenti tascabile, una vera cassetta degli attrezzi nel telefono: la livella a bolla per appendere un quadro, righello e goniometro per misurare oggetti e angoli, la bussola, il lettore di codici QR e la torcia sempre a portata di mano. Funziona offline, senza internet.\n\nNessun account e nessun server: niente di quello che misuri lascia il tuo dispositivo."
                 },
                 {
+                    "nome":  "Plico",
+                    "pacchetto":  "net.iappscl.plico",
+                    "stato":  "IN_SVILUPPO",
+                    "breve":  "",
+                    "descrizione":  ""
+                },
+                {
                     "nome":  "Prismo",
                     "pacchetto":  "net.iappscl.prismo",
                     "stato":  "IN_SVILUPPO",
@@ -209,6 +237,13 @@
                     "stato":  "DISPONIBILE_TEST",
                     "breve":  "Cosa cucino stasera? Ricette con quello che hai già in frigo e in dispensa.",
                     "descrizione":  "Cosa cucino stasera? Dici o scrivi gli ingredienti che hai in frigo e in dispensa, e Salva Cena ti propone le ricette che puoi fare subito, per il numero di persone che vuoi e restando sotto le calorie che scegli. Meno sprechi, niente spesa dell\u0027ultimo minuto.\n\n• Oltre 2000 ricette italiane originali, dai primi ai dolci\n• Ingredienti anche dettati a voce\n• Ti dice cosa manca per ogni ricetta e stima le calorie per porzione\n• Dosi ricalcolate per il numero di commensali\n• Lettura vocale guidata dei passaggi, per cucinare senza toccare il telefono\n• Dispensa con scadenze, da riempire anche dallo scontrino\n• Ricette tue: modifica, personalizza e salva\n• Genera con AI: passa gli ingredienti al tuo assistente preferito e salva la ricetta che ti propone\n\nGratis: la ricerca su una selezione di 100 ricette. Con un breve video sblocchi per 24 ore il catalogo completo, la dispensa e i tuoi archivi di ricette e ingredienti.\n\nLe calorie sono stime indicative e non sostituiscono il parere di un medico o di un nutrizionista.\n\nNessun account e nessun server: ingredienti, ricette e dispensa restano sul tuo dispositivo."
+                },
+                {
+                    "nome":  "Sartor",
+                    "pacchetto":  "net.iappscl.sartor",
+                    "stato":  "IN_SVILUPPO",
+                    "breve":  "",
+                    "descrizione":  ""
                 },
                 {
                     "nome":  "SlotRace",
