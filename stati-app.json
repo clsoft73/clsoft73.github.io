@@ -211,6 +211,13 @@
                     "descrizione":  "OneTool mette in un\u0027unica app leggera 21 strumenti di tutti i giorni: invece di installare una app per la livella, una per il QR e una per la torcia, li hai tutti in una griglia.\n\nMISURARE\n• Righello sullo schermo e goniometro\n• Livella a bolla\n• Bussola e altimetro\n• Velocimetro con il GPS\n• Convertitore di unità di misura\n\nFOTOCAMERA E LUCE\n• Lente d\u0027ingrandimento e specchio\n• Scanner di codici QR e codici a barre\n• Torcia e lampi di luce\n• Rilevatore di sfarfallio delle luci\n• Battito cardiaco con la fotocamera (solo indicativo, non è un dispositivo medico)\n\nSUONO E TEMPO\n• Fonometro per misurare il rumore in decibel\n• Cronometro, timer e metronomo\n\nUTILITÀ\n• Calcolatrice\n• Generatore di codici QR\n• Generatore di password sicure\n• Rilevatore di metalli con il sensore magnetico\n\nScegli tu cosa vedere: da Impostazioni \u003e Strumenti visibili nascondi quelli che non usi e riordini la griglia.\n\nGratis e senza limiti: livella, righello, bussola con altimetro, lettore QR e torcia. Con un breve video sblocchi per 24 ore tutti gli altri strumenti, la scelta di quelli visibili, la lingua e il tema.\n\nUn kit di strumenti tascabile, una vera cassetta degli attrezzi nel telefono: la livella a bolla per appendere un quadro, righello e goniometro per misurare oggetti e angoli, la bussola, il lettore di codici QR e la torcia sempre a portata di mano. Funziona offline, senza internet.\n\nNessun account e nessun server: niente di quello che misuri lascia il tuo dispositivo."
                 },
                 {
+                    "nome":  "Pixsweep",
+                    "pacchetto":  "net.iappscl.vaglio",
+                    "stato":  "IN_SVILUPPO",
+                    "breve":  "",
+                    "descrizione":  ""
+                },
+                {
                     "nome":  "Plico",
                     "pacchetto":  "net.iappscl.plico",
                     "stato":  "IN_SVILUPPO",
@@ -297,13 +304,6 @@
                 {
                     "nome":  "Typespring",
                     "pacchetto":  "net.iappscl.typespring",
-                    "stato":  "IN_SVILUPPO",
-                    "breve":  "",
-                    "descrizione":  ""
-                },
-                {
-                    "nome":  "Vaglio",
-                    "pacchetto":  "net.iappscl.vaglio",
                     "stato":  "IN_SVILUPPO",
                     "breve":  "",
                     "descrizione":  ""
