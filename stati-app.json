@@ -15,6 +15,13 @@
                     "descrizione":  "Presti il telefono e non vuoi che finiscano nelle tue chat? Con AppLock le app che scegli si aprono solo con il tuo codice.\n\nPer cosa si usa:\n• Bambini: lasci il telefono per un gioco e non finiscono in chat, nel negozio o nelle impostazioni\n• Distrazioni serali: social e video restano chiusi dalle 22 alle 7, oppure si aprono solo risolvendo un calcolo\n• Privacy: galleria, chat ed email al riparo da occhi curiosi\n\nPerché è diversa:\n• Niente account e niente server: regole, PIN e password restano solo sul tuo telefono\n• Sblocco con un calcolo (facile, media o difficile) o a orario, oltre a PIN, password e impronta\n• Quando lo schermo si spegne tutto torna bloccato, anche l\u0027app rimasta aperta\n• Icona camuffata a scelta (Calcolatrice o Meteo) e schermata \"finto errore\" facoltativa\n• Registro dei tentativi sbagliati: quale app, a che ora, quante volte (senza fotocamera)\n• Si prepara in 3 passi con le spunte verdi\n\nPer ogni app scegli tu come si sblocca:\n• PIN: il PIN principale di AppLock, con il tastierino rotondo\n• Password: una parola segreta che scegli tu\n• Impronta: con il sensore del telefono, e il PIN come alternativa\n• Calcolo: per entrare bisogna risolvere un\u0027operazione\n• Fascia oraria: nelle ore che scegli l\u0027app non si apre per niente\n\nE inoltre:\n• Anche AppLock è protetta dal PIN principale\n• Dopo 5 tentativi sbagliati c\u0027è una pausa di 30 secondi\n• PIN e password non sono mai salvati in chiaro\n• Avviso se il telefono spegne la protezione per risparmiare batteria\n• Proposta di bloccare le app appena installate\n• Tema scuro o chiaro, 10 lingue\n\nGratis: fino a 3 app bloccate. Con un breve video blocchi tutte le app che vuoi e togli la pubblicità per 24 ore. Nella schermata di sblocco a volte compare un piccolo banner, lontano dai tasti, mai nel primo giorno.\n\nAppLock usa il servizio di accessibilità di Android solo per sapere quale app si sta aprendo e mostrare la schermata di sblocco. Non legge il contenuto dello schermo né quello che scrivi, e nessun dato lascia il telefono.\n\nUna nota onesta: AppLock è una protezione per tutti i giorni, non un controllo genitori. Come per ogni app di questo tipo, chi conosce bene Android può disinstallarla o spegnere il servizio dalle impostazioni."
                 },
                 {
+                    "nome":  "AppMode",
+                    "pacchetto":  "net.iappscl.sartor",
+                    "stato":  "IN_SVILUPPO",
+                    "breve":  "",
+                    "descrizione":  ""
+                },
+                {
                     "nome":  "Atomeo",
                     "pacchetto":  "net.iappscl.atomeo",
                     "stato":  "IN_SVILUPPO",
@@ -265,13 +272,6 @@
                     "stato":  "DISPONIBILE_TEST",
                     "breve":  "Cosa cucino stasera? Ricette con quello che hai già in frigo e in dispensa.",
                     "descrizione":  "Cosa cucino stasera? Dici o scrivi gli ingredienti che hai in frigo e in dispensa, e Salva Cena ti propone le ricette che puoi fare subito, per il numero di persone che vuoi e restando sotto le calorie che scegli. Meno sprechi, niente spesa dell\u0027ultimo minuto.\n\n• Oltre 2000 ricette italiane originali, dai primi ai dolci\n• Ingredienti anche dettati a voce\n• Ti dice cosa manca per ogni ricetta e stima le calorie per porzione\n• Dosi ricalcolate per il numero di commensali\n• Lettura vocale guidata dei passaggi, per cucinare senza toccare il telefono\n• Dispensa con scadenze, da riempire anche dallo scontrino\n• Ricette tue: modifica, personalizza e salva\n• Genera con AI: passa gli ingredienti al tuo assistente preferito e salva la ricetta che ti propone\n\nGratis: la ricerca su una selezione di 100 ricette. Con un breve video sblocchi per 24 ore il catalogo completo, la dispensa e i tuoi archivi di ricette e ingredienti.\n\nLe calorie sono stime indicative e non sostituiscono il parere di un medico o di un nutrizionista.\n\nNessun account e nessun server: ingredienti, ricette e dispensa restano sul tuo dispositivo."
-                },
-                {
-                    "nome":  "Sartor",
-                    "pacchetto":  "net.iappscl.sartor",
-                    "stato":  "IN_SVILUPPO",
-                    "breve":  "",
-                    "descrizione":  ""
                 },
                 {
                     "nome":  "SlotRace",
