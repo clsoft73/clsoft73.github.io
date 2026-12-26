@@ -120,13 +120,6 @@
                     "descrizione":  "Lasciare il telefono attaccato fino al 100% ogni notte consuma la batteria più in fretta. Galva suona quando la carica arriva al livello che scegli tu, per esempio all\u002780%, così stacchi al momento giusto.\n\nAllarmi della batteria:\n• Allarme di carica dal 50% al 95%, e se vuoi anche al 100%\n• Allarme di batteria scarica, per non restare a secco\n• Allarme di temperatura quando la batteria scalda troppo\n• Suona anche con l\u0027app chiusa, grazie alla Sentinella che accendi e spegni con un tasto\n• Ripete l\u0027avviso finché non stacchi il cavo, se lo vuoi\n• Volume, vibrazione e orari della notte: solo vibrazione o avviso silenzioso mentre dormi\n\nLa cella sul vetro:\n• Livello, corrente in entrata, consumo, tensione e temperatura dal vivo\n• Trascini gli anelli sul vetro per scegliere le soglie\n• Stima del tempo che manca all\u0027allarme\n\nStorico e salute:\n• Grafico delle ultime 48 ore con livello e temperatura\n• Ogni ricarica registrata: durata, punti guadagnati, carica entrata, temperatura media e massima\n• Stima della capacità reale della batteria, con affidabilità e intervallo delle misure\n• Cicli di carica e stato secondo Android\n• Esportazione dello storico in un file CSV\n\nConsigli su misura:\nGalva guarda come carichi il telefono negli ultimi 30 giorni e ti dice cosa migliorare: quante volte vai oltre il 90%, quando la batteria scalda, quante ricariche partono troppo in basso. Consigli basati su fonti serie (Battery University, documentazione Android).\n\nOnesto, senza trucchi:\nGalva non è un \"ottimizzatore\": non chiude app, non \"pulisce la RAM\" e non \"raffredda\" nulla, perché non serve. Nessuna app può fermare davvero la corrente senza permessi speciali: Galva ti avvisa, e se il tuo telefono ha già un limite di carica integrato ti spiega come attivarlo. La stima della capacità è una stima, e lo dice.\n\nTutti i dati restano sul telefono: niente account, niente server.\n\nGratis, senza banner. Un annuncio a schermo intero può comparire solo quando chiudi il dettaglio di una ricarica, mai durante un allarme. Per esportare lo storico si guarda un breve video facoltativo. Nessun acquisto.\n\nDisponibile in 10 lingue."
                 },
                 {
-                    "nome":  "Garitta",
-                    "pacchetto":  "net.iappscl.garitta",
-                    "stato":  "IN_SVILUPPO",
-                    "breve":  "",
-                    "descrizione":  ""
-                },
-                {
                     "nome":  "Gravix",
                     "pacchetto":  "net.iappscl.gravix",
                     "stato":  "PUBBLICATA",
@@ -258,6 +251,13 @@
                     "stato":  "PUBBLICATA",
                     "breve":  "Musiche rilassanti e suoni della natura, creati sul momento dal tuo telefono.",
                     "descrizione":  "Relaxx ti fa ascoltare musiche rilassanti e suoni della natura, tutti sintetizzati in tempo reale sul telefono: nessuna registrazione, nessuno streaming. La musica è generativa: ogni brano è un pezzo compiuto di circa 2½–6½ minuti, con introduzione, sezioni e finale, e ogni volta suona un po\u0027 diverso. Il brano successivo entra in dissolvenza incrociata, in una tonalità vicina.\n\n• 10 musiche: Alba (piano elettrico, arpa, flauto), Onde lente (pad, campane, basso profondo), Bosco incantato (arpa, flauto, in 6/8), Kalimba (kalimba, marimba, shaker), Lo-fi della sera (piano elettrico, spazzole, vinile), Handpan, Cielo stellato (carillon, archi, glockenspiel), Meditazione (tanpura, campane tibetane), Gocce di note (marimba, kalimba), Ninna nanna (carillon, arpa, in tre)\n• 10 suoni della natura: Pioggia, Mare, Vento, Bosco con gli uccelli al mattino, Ruscello, Temporale con tuoni lontani, Camino, Notte d\u0027estate con grilli e una civetta, Cascata, Balene\n• Fino a 4 suoni della natura accesi insieme, che si mescolano tra loro e con la musica\n• Mixer con il volume della musica e di ogni suono della natura\n• Playlist da salvare: componi la tua sequenza di brani, che passano dall\u0027uno all\u0027altro in dissolvenza; ripetizione spenta, del brano o di tutto\n• Timer di spegnimento: alla fine il suono sfuma dolcemente per 45 secondi, comodo per addormentarsi\n• Continua a suonare a schermo spento e in sottofondo, con i comandi nella notifica e sulla schermata di blocco\n• Grafica essenziale: al centro un vinile che gira mentre suona, con l\u0027etichetta del colore di ciò che stai ascoltando\n• Tema chiaro, scuro o come il sistema, 10 lingue\n\nGratis: le prime 2 musiche (Alba e Onde lente) e i primi 2 suoni (Pioggia e Mare), senza limiti. Per sbloccare tutte le musiche e tutti i suoni guardi un breve video, che li sblocca per 24 ore.\n\nNessun account e nessun server: playlist e preferenze restano sul tuo dispositivo. Per ascoltare non serve internet; la rete serve solo per il video."
+                },
+                {
+                    "nome":  "Retina",
+                    "pacchetto":  "net.iappscl.retina",
+                    "stato":  "IN_SVILUPPO",
+                    "breve":  "",
+                    "descrizione":  ""
                 },
                 {
                     "nome":  "Roadia",
