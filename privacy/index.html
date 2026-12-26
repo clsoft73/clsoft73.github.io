@@ -375,6 +375,7 @@
     <a class="app-link" href="#dont-touch"><span class="dot" style="background:#D32F2F"></span>Don't Touch!</a>
     <a class="app-link" href="#flipper"><span class="dot" style="background:#D9A84A"></span>Flipper</a>
     <a class="app-link" href="#future-bricks"><span class="dot" style="background:#FFA040"></span>Future Bricks</a>
+    <a class="app-link" href="#galva"><span class="dot" style="background:#E9A26C"></span>Galva</a>
     <a class="app-link" href="#gravix"><span class="dot" style="background:#22E0FF"></span>Gravix</a>
     <a class="app-link" href="#gymatomy"><span class="dot" style="background:#C8FF2E"></span>Gymatomy</a>
     <a class="app-link" href="#inlay"><span class="dot" style="background:#B07A3C"></span>Inlay</a>
@@ -733,6 +734,31 @@
         <span class="pill warm">Google AdMob — video con ricompensa e annunci a schermo intero</span>
       </div>
       <p>Il gioco è gratuito. Un video pubblicitario facoltativo dà una pallina in più quando sono finite (una volta per partita) o apre subito, per sempre, un mondo. Dopo il muro del giorno e ogni tre muri vinti può comparire un annuncio a schermo intero, mai durante il gioco, mai a meno di tre minuti dal precedente e mai nei primi giorni d'uso. Nessun acquisto in-app. Nell'UE, SEE, Regno Unito e Svizzera il consenso agli annunci si chiede con il modulo di Google e si può cambiare o revocare dalla voce "Consenso pubblicità" delle Impostazioni.</p>
+    </section>
+
+    <section class="app-card" id="galva">
+      <h2>Galva <span class="tag">net.iappscl.galva</span></h2>
+      <p>Allarme di carica della batteria: suona quando la carica arriva al livello scelto (per esempio 80%), quando la batteria è scarica o troppo calda; registra le ricariche e stima la capacità reale della batteria.</p>
+
+      <h3>Permessi e a cosa servono</h3>
+      <table class="perm">
+        <tr><th>Permesso</th><th>Uso</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>Notifica fissa della Sentinella e avvisi degli allarmi; chiesto dopo un avviso. Senza permesso gli allarmi suonano lo stesso.</td></tr>
+        <tr><td class="perm-name">FOREGROUND_SERVICE<br>FOREGROUND_SERVICE_SPECIAL_USE</td><td>Sentinella: servizio in primo piano, acceso e spento dall'utente, che ascolta gli avvisi di batteria del sistema per far suonare gli allarmi anche con l'app chiusa. Prima dell'accensione l'app mostra un avviso.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>Riaccendere la Sentinella dopo un riavvio, solo se l'utente l'aveva accesa.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>Vibrazione durante gli allarmi, se scelta.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Solo per caricare gli annunci pubblicitari e il modulo del consenso.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Solo per gli annunci pubblicitari AdMob.</td></tr>
+      </table>
+
+      <h3>Cosa resta sul dispositivo</h3>
+      <p>Livelli, temperature, ricariche, stime della capacità e impostazioni sono salvati nella memoria privata dell'app ed esclusi dal backup automatico di Android; si cancellano da Impostazioni &gt; Cancella tutto lo storico. L'esportazione CSV è un file che l'utente salva dove vuole con la finestra dei file di Android. Nessun account, nessun server proprio.</p>
+
+      <h3>Monetizzazione</h3>
+      <div class="pill-row">
+        <span class="pill warm">Google AdMob — interstitial e video con ricompensa</span>
+      </div>
+      <p>L'app è gratuita e senza banner: un annuncio a schermo intero può comparire alla chiusura del dettaglio di una ricarica (mai durante un allarme) e un video facoltativo sblocca l'esportazione dello storico. Nessun acquisto in-app.</p>
     </section>
 
     <section class="app-card" id="gravix">
