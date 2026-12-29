@@ -64,13 +64,6 @@
                     "descrizione":  ""
                 },
                 {
-                    "nome":  "Clausa",
-                    "pacchetto":  "net.iappscl.clausa",
-                    "stato":  "IN_SVILUPPO",
-                    "breve":  "",
-                    "descrizione":  ""
-                },
-                {
                     "nome":  "Darsena",
                     "pacchetto":  "net.iappscl.darsena",
                     "stato":  "ATTESA_PUBBLICAZIONE",
