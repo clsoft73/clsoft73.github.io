@@ -18,7 +18,7 @@
     Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
   var btn = document.createElement("button");
-  btn.className = "to-top"; btn.type = "button"; btn.textContent = "↑"; btn.setAttribute("aria-label", "Torna su");
+  btn.className = "to-top"; btn.type = "button"; btn.textContent = "↑"; btn.setAttribute("aria-label", document.documentElement.lang === "en" ? "Back to top" : "Torna su");
   btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   document.body.appendChild(btn);
   // visibile dopo un po' di scorrimento, nascosto in fondo per non coprire il piè di pagina

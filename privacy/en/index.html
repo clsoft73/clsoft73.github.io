@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLSoft Privacy</title>
+<style>
+  :root{
+    --bg:#F5F7FA;
+    --surface:#FFFFFF;
+    --surface-2:#EEF1F5;
+    --border:#DDE3EA;
+    --text:#182233;
+    --text-2:#5B6572;
+    --text-3:#8A93A0;
+    --accent:#0A6FA8;
+    --accent-ink:#06527D;
+    --warm:#B8720A;
+    --warm-bg:#FBF0DC;
+    --code-bg:#EEF1F5;
+    --shadow: 0 1px 2px rgba(20,30,50,.05), 0 8px 24px rgba(20,30,50,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#10151D;
+      --surface:#171D27;
+      --surface-2:#1E2530;
+      --border:#2A323F;
+      --text:#E8ECF1;
+      --text-2:#A3ADBB;
+      --text-3:#75808F;
+      --accent:#5CB6E8;
+      --accent-ink:#8ED0F0;
+      --warm:#E3A64A;
+      --warm-bg:#2B2416;
+      --code-bg:#1E2530;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10151D;
+    --surface:#171D27;
+    --surface-2:#1E2530;
+    --border:#2A323F;
+    --text:#E8ECF1;
+    --text-2:#A3ADBB;
+    --text-3:#75808F;
+    --accent:#5CB6E8;
+    --accent-ink:#8ED0F0;
+    --warm:#E3A64A;
+    --warm-bg:#2B2416;
+    --code-bg:#1E2530;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"IBM Plex Sans", system-ui, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  code, .mono{
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  a{ color:var(--accent); text-decoration-color:color-mix(in srgb, var(--accent) 40%, transparent); }
+  a:hover{ color:var(--accent-ink); }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:3px; }
+
+  h1,h2,h3{
+    font-family:"Fraunces", Georgia, serif;
+    font-weight:600;
+    text-wrap:balance;
+    color:var(--text);
+  }
+
+  .shell{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 24px 96px;
+    display:grid;
+    grid-template-columns:220px minmax(0,720px);
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .shell{ grid-template-columns:1fr; }
+  }
+
+  header.top{
+    padding:56px 24px 40px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:16px;
+  }
+  header.top .inner{
+    max-width:1120px;
+    margin:0 auto;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand .mark{
+    width:40px; height:40px;
+    border-radius:11px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-ink));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family:"Fraunces",serif; font-weight:600; font-size:20px;
+    flex-shrink:0;
+    box-shadow:var(--shadow);
+  }
+  .brand h1{
+    font-size:1.5rem;
+    margin:0;
+    line-height:1.15;
+  }
+  .brand .sub{
+    font-size:.85rem;
+    color:var(--text-2);
+    margin-top:2px;
+  }
+  .updated{
+    font-size:.8rem;
+    color:var(--text-3);
+    font-family:"IBM Plex Mono", monospace;
+    white-space:nowrap;
+  }
+
+  nav.toc{
+    position:sticky;
+    top:24px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    font-size:.85rem;
+  }
+  nav.toc .label{
+    font-size:.7rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-3);
+    margin:0 0 8px 10px;
+  }
+  nav.toc a{
+    color:var(--text-2);
+    text-decoration:none;
+    padding:7px 10px;
+    border-radius:7px;
+    border-left:2px solid transparent;
+  }
+  nav.toc a:hover{
+    background:var(--surface-2);
+    color:var(--text);
+  }
+  nav.toc a.app-link{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  nav.toc .dot{
+    width:7px; height:7px; border-radius:50%;
+    flex-shrink:0;
+    background:var(--accent);
+  }
+  @media (max-width:860px){
+    nav.toc{
+      position:static;
+      flex-direction:row;
+      overflow-x:auto;
+      gap:6px;
+      padding-bottom:4px;
+      -webkit-overflow-scrolling:touch;
+    }
+    nav.toc .label{ display:none; }
+    nav.toc a{
+      white-space:nowrap;
+      background:var(--surface);
+      border:1px solid var(--border);
+    }
+  }
+
+  main{ min-width:0; }
+
+  section{
+    margin-bottom:52px;
+  }
+  section > h2{
+    font-size:1.4rem;
+    margin:0 0 14px;
+  }
+  section > p, section > ul{
+    color:var(--text-2);
+  }
+  p{ margin:0 0 14px; }
+  ul{ margin:0 0 14px; padding-left:1.3em; }
+  li{ margin-bottom:6px; color:var(--text-2); }
+  li::marker{ color:var(--text-3); }
+
+  .intro p{ font-size:1.02rem; color:var(--text); }
+  .intro p.lede{
+    font-family:"Fraunces", serif;
+    font-size:1.25rem;
+    font-weight:500;
+    color:var(--text);
+    line-height:1.45;
+  }
+
+  .app-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:28px 28px 8px;
+    box-shadow:var(--shadow);
+  }
+  .app-card h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.3rem;
+    margin-top:0;
+  }
+  .app-card .tag{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.68rem;
+    letter-spacing:.04em;
+    color:var(--text-3);
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:5px;
+    padding:2px 7px;
+    font-weight:400;
+  }
+  .app-card h3{
+    font-family:"IBM Plex Sans", sans-serif;
+    font-size:.8rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--text-3);
+    font-weight:600;
+    margin:22px 0 10px;
+  }
+
+  table.perm{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.88rem;
+    margin-bottom:8px;
+  }
+  table.perm th{
+    text-align:left;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--text-3);
+    font-weight:600;
+    padding:0 10px 8px 0;
+    border-bottom:1px solid var(--border);
+  }
+  table.perm td{
+    padding:10px 10px 10px 0;
+    border-bottom:1px solid var(--border);
+    color:var(--text-2);
+    vertical-align:top;
+  }
+  table.perm tr:last-child td{ border-bottom:none; }
+  table.perm td.perm-name{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.78rem;
+    color:var(--accent-ink);
+    white-space:nowrap;
+    padding-right:16px;
+  }
+
+  .pill-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .pill{
+    font-size:.78rem;
+    padding:4px 11px;
+    border-radius:999px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    color:var(--text-2);
+  }
+  .pill.warm{
+    background:var(--warm-bg);
+    color:var(--warm);
+    border-color:transparent;
+  }
+
+  .no-perm{
+    font-size:.88rem;
+    color:var(--text-3);
+    font-style:italic;
+    padding:8px 0 4px;
+  }
+
+  hr.rule{
+    border:none;
+    border-top:1px solid var(--border);
+    margin:44px 0;
+  }
+
+  .contact-box{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:26px 28px;
+    box-shadow:var(--shadow);
+  }
+  .contact-box dl{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:6px 18px;
+    margin:14px 0 0;
+    font-size:.92rem;
+  }
+  .contact-box dt{ color:var(--text-3); }
+  .contact-box dd{ margin:0; color:var(--text); font-family:inherit; font-size:inherit; }
+
+  footer.page{
+    max-width:1120px;
+    margin:0 auto;
+    padding:32px 24px 64px;
+    color:var(--text-3);
+    font-size:.8rem;
+    border-top:1px solid var(--border);
+    margin-top:8px;
+  }
+</style>
+<link rel="stylesheet" href="../dashboard.css">
+<!--lang-flag--><link rel="alternate" hreflang="it" href="https://clsoft73.github.io/privacy/"><link rel="alternate" hreflang="en" href="https://clsoft73.github.io/privacy/en/"><style>.lang-flag{position:absolute;top:10px;right:12px;z-index:900;display:block;width:28px;height:20px;border-radius:4px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.35)}.lang-flag svg{display:block;width:100%;height:100%}.lang-flag:hover,.lang-flag:focus-visible{outline:2px solid #FF8A2A;outline-offset:2px}</style><!--/lang-flag-->
+</head>
+<body>
+<!--lang-flag--><a class="lang-flag" href="../" hreflang="it" lang="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0h1v2H0z" fill="#009246"/><path d="M1,0h1v2H1z" fill="#fff"/><path d="M2,0h1v2H2z" fill="#CE2B37"/></svg></a><!--/lang-flag-->
+
+<header class="top">
+  <div class="inner">
+    <div class="brand">
+      <div class="mark">i</div>
+      <div>
+        <h1>Privacy policy</h1>
+        <div class="sub">CLSoft apps</div>
+      </div>
+    </div>
+    <div class="updated">Last updated: 26 December 2026</div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc" aria-label="Contents">
+    <div class="label">On this page</div>
+    <a href="#principi">General principles</a>
+    <a class="app-link" href="#body3d"><span class="dot" style="background:#5BA0E6"></span>3D-Body</a>
+    <a class="app-link" href="#applock"><span class="dot" style="background:#3949AB"></span>AppLock</a>
+    <a class="app-link" href="#appmode"><span class="dot" style="background:#2EA8FF"></span>AppMode</a>
+    <a class="app-link" href="#ausculto"><span class="dot" style="background:#46F0B4"></span>Ausculto</a>
+    <a class="app-link" href="#avvisami"><span class="dot" style="background:#B8720A"></span>Avvisami</a>
+    <a class="app-link" href="#blokko"><span class="dot" style="background:#4D7CFF"></span>Blokko</a>
+    <a class="app-link" href="#bubbles"><span class="dot" style="background:#00897B"></span>Bubbles</a>
+    <a class="app-link" href="#darsena"><span class="dot" style="background:#2E7DA6"></span>Darsena</a>
+    <a class="app-link" href="#dontcall"><span class="dot" style="background:#1E8E5A"></span>Don't Call!</a>
+    <a class="app-link" href="#dont-peek"><span class="dot" style="background:#22D3EE"></span>Don't Peek!</a>
+    <a class="app-link" href="#dont-touch"><span class="dot" style="background:#D32F2F"></span>Don't Touch!</a>
+    <a class="app-link" href="#flipper"><span class="dot" style="background:#D9A84A"></span>Flipper</a>
+    <a class="app-link" href="#future-bricks"><span class="dot" style="background:#FFA040"></span>Future Bricks</a>
+    <a class="app-link" href="#galva"><span class="dot" style="background:#E9A26C"></span>Galva</a>
+    <a class="app-link" href="#gravix"><span class="dot" style="background:#22E0FF"></span>Gravix</a>
+    <a class="app-link" href="#gymatomy"><span class="dot" style="background:#C8FF2E"></span>Gymatomy</a>
+    <a class="app-link" href="#inlay"><span class="dot" style="background:#B07A3C"></span>Inlay</a>
+    <a class="app-link" href="#kepla"><span class="dot" style="background:#FFC46B"></span>Kepla</a>
+    <a class="app-link" href="#labyrinth"><span class="dot" style="background:#C8502E"></span>Labyrinth</a>
+    <a class="app-link" href="#legami"><span class="dot" style="background:#C8102E"></span>Legami</a>
+    <a class="app-link" href="#lumen"><span class="dot" style="background:#4AF0FF"></span>Lumen</a>
+    <a class="app-link" href="#nimbora"><span class="dot" style="background:#E2B65C"></span>Nìmbora</a>
+    <a class="app-link" href="#notifibuster"><span class="dot" style="background:#2EE6C5"></span>NotifiBuster</a>
+    <a class="app-link" href="#numaze"><span class="dot" style="background:#F08A1C"></span>Numaze</a>
+    <a class="app-link" href="#ochre"><span class="dot" style="background:#E8A33A"></span>Ochre</a>
+    <a class="app-link" href="#onetool"><span class="dot" style="background:#7A4FBD"></span>OneTool</a>
+    <a class="app-link" href="#pulsix"><span class="dot" style="background:#F5C400"></span>Pulsix</a>
+    <a class="app-link" href="#recplay"><span class="dot" style="background:#D81B60"></span>Rec&amp;Play</a>
+    <a class="app-link" href="#relaxx"><span class="dot" style="background:#FFB59E"></span>Relaxx</a>
+    <a class="app-link" href="#retina"><span class="dot" style="background:#22E0FF"></span>Retina</a>
+    <a class="app-link" href="#roadia"><span class="dot" style="background:#E8532A"></span>Roadia</a>
+    <a class="app-link" href="#salvacena"><span class="dot" style="background:#C0392B"></span>Salva Cena</a>
+    <a class="app-link" href="#slotrace"><span class="dot" style="background:#D8241C"></span>SlotRace</a>
+    <a class="app-link" href="#tripfriend"><span class="dot" style="background:#F2B46C"></span>Trip Friend</a>
+    <a class="app-link" href="#trovauto"><span class="dot" style="background:#0277BD"></span>TrovAuto</a>
+    <a class="app-link" href="#typespring"><span class="dot" style="background:#7B5CFF"></span>Typespring</a>
+    <a class="app-link" href="#vitrea"><span class="dot" style="background:#C9A86A"></span>Vitrea</a>
+    <a class="app-link" href="#xmeteo"><span class="dot" style="background:#0A6FA8"></span>x̄Meteo</a>
+    <a href="#terze-parti">Third-party services</a>
+    <a href="#basi">Legal bases</a>
+    <a href="#diritti">Rights and complaints</a>
+    <a href="#minori">Children</a>
+    <a href="#contatti">Contact</a>
+    <a href="#titolare">Data controller</a>
+  </nav>
+
+  <main>
+    <section class="intro" id="principi">
+      <p class="lede">CLSoft apps are developed and maintained by a single independent developer. This page explains, app by app, what data is processed and why.</p>
+      <p>A principle shared by all the apps: <strong>no account, no data collection beyond the minimum needed for each feature to work, no sale of data to third parties.</strong> Unless stated otherwise, the data generated by using an app (settings, saved content, history) stays only on the device and is deleted when the app is uninstalled.</p>
+      <p>Some apps show ads through Google AdMob to support themselves financially; the data processing carried out by AdMob is described in the <a href="#terze-parti">Third-party services</a> section and is independent of this policy.</p>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="app-card" id="body3d">
+      <h2>3D-Body <span class="tag">net.iappscl.body3d</span></h2>
+      <p>3D anatomy atlas: a human body to rotate, zoom and section, with skeleton, organs, muscles, arteries, veins and nervous system. The model (BodyParts3D, CC BY-SA 2.1 JP; lungs, parotid glands and tonsils from Human Reference Atlas / HuBMAP, CC BY 4.0; peripheral nerves, spinal cord, thyroid, parathyroids and lymph nodes from Z-Anatomy, CC BY-SA 4.0) is included in the app and drawn on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The atlas does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>The chosen language is saved in the app's local storage until the app data is cleared or the app is uninstalled. It may be included in Android's automatic backup to the user's Google account. No account and no server.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>The skeleton is free; organs, muscles, arteries, veins and nervous system are unlocked for 24 hours by watching a video ad. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="applock">
+      <h2>AppLock <span class="tag">net.iappscl.applock</span></h2>
+      <p>Locks the apps chosen by the user: before opening them it asks for the PIN, a password, the fingerprint or the answer to a sum, or it keeps them closed during a time window. Everything happens on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">Accessibility service</td><td>Only to know which app is being opened and show the unlock screen. It does not read the screen content or what you type. The user turns it on in Android settings, after a notice from the app, and can turn it off at any time.</td></tr>
+        <tr><td class="perm-name">USE_BIOMETRIC</td><td>To unlock with the fingerprint the apps for which the user has chosen it. Recognition is done by Android: the app only receives the result and sees no biometric data.</td></tr>
+        <tr><td class="perm-name">App visibility<br>(launcher list)</td><td>To show the installed apps that can be locked. The list is neither saved nor sent.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. App locking does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Locked apps, unlock methods, time windows and preferences (language, theme, difficulty of the sums) are saved in the app's local storage. PIN and password are never stored in plain text, only as a cryptographic hash (PBKDF2 with a random salt). For security these data are excluded from Android's automatic backup. No account. Full policy: <a href="../applock/en/" target="_blank" rel="noopener">privacy/applock/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — banner and rewarded video</span></div>
+      <p>The app is free and locks up to 3 apps. A banner appears at the bottom of the unlock screen, away from the keys. An optional video gives unlimited lockable apps and no banner for 24 hours. Never full-screen ads. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="appmode">
+      <h2>AppMode <span class="tag">net.iappscl.appmode</span></h2>
+      <p>Gives each app chosen by the user its own mode: screen always on, rotation, brightness, media volume and Do Not Disturb. When the chosen app is in the foreground it applies the mode; when you leave it, it restores the previous values. It does not use the accessibility service and does not read the screen. Everything happens on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">PACKAGE_USAGE_STATS<br>(usage access)</td><td>Only to know which app is in the foreground: it reads the package name, keeps it in memory and does not save a history. The user grants it in Android settings, after a notice from the app.</td></tr>
+        <tr><td class="perm-name">SYSTEM_ALERT_WINDOW</td><td>An invisible 1-pixel window over the chosen app, only to keep the screen on and force the rotation. It covers nothing and does not receive touches.</td></tr>
+        <tr><td class="perm-name">WRITE_SETTINGS</td><td>Only to change the brightness while the chosen app is in use and restore it afterwards.</td></tr>
+        <tr><td class="perm-name">ACCESS_NOTIFICATION_POLICY</td><td>Only to turn Do Not Disturb on and off while the chosen app is in use. It does not read notifications.</td></tr>
+        <tr><td class="perm-name">FOREGROUND_SERVICE<br>FOREGROUND_SERVICE_SPECIAL_USE<br>POST_NOTIFICATIONS</td><td>For the service that applies the modes while other apps are in use, with a persistent notification and a pause button.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To restart the service after a reboot, only if the user had left it on.</td></tr>
+        <tr><td class="perm-name">App visibility<br>(launcher list)</td><td>To show the installed apps that can be set up. The list is neither saved nor sent.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The modes do not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK</td><td>Added by the AdMob library for its internal tasks.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>The modes (package and app name, choices and card colour), the values to restore (brightness, volume, Do Not Disturb) and the preferences (service on or paused, battery threshold, language, unlocked colours) are saved in the app's local storage until they are deleted or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account and no server. The Sora and Chakra Petch fonts are included under the SIL Open Font License 1.1, the Material Design icons under the Apache 2.0 licence.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The app is free. An optional video ad permanently unlocks a special colour for the mode cards. A full-screen ad may appear after a mode is saved, never in the first two days of use and never less than three minutes after the previous one. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="ausculto">
+      <h2>Ausculto <span class="tag">net.iappscl.ausculto</span></h2>
+      <p>A stethoscope for household machines: with the microphone and accelerometer it learns the sound and vibration of a machine while it is healthy and, in later listening sessions, reports whether something has changed. It includes a spectrogram, vibration meter, rev counter and spirit level. All analysis is done on the phone. It is not a certified measuring instrument.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">RECORD_AUDIO<br>MODIFY_AUDIO_SETTINGS</td><td>To listen to the machine during a check started by the user or with the spectrogram. The microphone never stays on in the background and the audio never leaves the phone.</td></tr>
+        <tr><td class="perm-name">HIGH_SAMPLING_RATE_SENSORS</td><td>To read the accelerometer fast enough to measure vibrations.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For the vibration at the end of a listening session, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load the video ad. The analysis does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Machines, fingerprints, check results and preferences are saved in the app's local storage; for side-by-side listening, short low-quality recordings of the fingerprints and of the last 10 listening sessions of each machine are also kept, and are then deleted automatically. Everything can be deleted from the app and may be included in Android's automatic backup to the user's Google account. No account. The Bricolage Grotesque font is included in the app under the SIL Open Font License 1.1. Full policy: <a href="../ausculto/en/" target="_blank" rel="noopener">privacy/ausculto/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>The app is free with 2 machines, spectrogram and spirit level. An optional video unlocks Premium (unlimited machines, vibration meter, rev counter and side-by-side listening) for 24 hours. No banners and no full-screen ads. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="avvisami">
+      <h2>Avvisami <span class="tag">net.iappscl.avvisami</span></h2>
+      <p>Reminders for tax, vehicle, home and health deadlines, with a notification you can set in advance.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To restore scheduled reminders after the device restarts.</td></tr>
+        <tr><td class="perm-name">SCHEDULE_EXACT_ALARM</td><td>To trigger the reminder exactly at the set date/time, even with the screen off.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>To show the reminder of an upcoming deadline.</td></tr>
+        <tr><td class="perm-name">INTERNET</td><td>To update the official tax deadline dates every year and to show ads.</td></tr>
+        <tr><td class="perm-name">ACCESS_COARSE_LOCATION</td><td>To suggest a default region and municipality when a property is created, based on the last approximate location known to the system (no request for precise or real-time location).</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>All deadlines, properties and vehicles entered, notes and reminder preferences are saved in a local database on the device. No account.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>Premium (customisable language, theme and background) is unlocked for 24 hours by watching a video ad. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="blokko">
+      <h2>Blokko <span class="tag">net.iappscl.blokko</span></h2>
+      <p>Falling-block game: letter-shaped pieces drop into a well and must be fitted together to complete rows. It keeps a local leaderboard of the best games.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">BILLING</td><td>Declared by the Google Play Billing library; no in-app purchases are offered.</td></tr>
+      </table>
+      <p>If tilt control is turned on, the app reads the phone's motion sensors to move the pieces: the values are used only in the moment and are neither saved nor transmitted.</p>
+
+      <h3>What stays on the device</h3>
+      <p>The game in progress, scores, records and the names entered in the leaderboard are saved in the app's local storage until they are reset in Settings or the app is uninstalled. They may be included in Android's automatic backup to the user's Google account. No account.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>Levels 1-3 are free; watching a video ad unlocks all levels and removes the other ads for 24 hours. An optional video lets you continue a finished game. A full-screen ad may appear between games, never during play and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="bubbles">
+      <h2>Bubbles <span class="tag">net.iappscl.bubbles</span></h2>
+      <p>Puzzle game: you tap bubbles with an arrow to clear the grid in as few taps as possible, within a time limit. It keeps a local leaderboard of the best games.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET</td><td>To load ads. The game itself does not use the network: without a connection you can play the levels already unlocked as usual.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>The level reached, scores, records and the names entered in the leaderboard are saved in the app's local storage until they are reset in Settings or the app is uninstalled. Language and sound may be included in Android's automatic backup to the user's Google account; the Premium status is not included. No account.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>Levels 1-3 are free; watching a video ad unlocks all levels and removes the other ads for 24 hours. An optional video lets you continue a finished game. A full-screen ad may appear between games, never during play and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="darsena">
+      <h2>Darsena <span class="tag">net.iappscl.darsena</span></h2>
+      <p>A puzzle of locks and canals: you open the sluice gates, the water levels out between the basins and each boat goes to the mooring of its colour. Five water regions of 12 levels each, plus a daily challenge that is the same for everyone. Levels, graphics and music are inside the app, with no server.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily challenge reminder, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Completed levels with stars and moves, daily challenges played, day streaks, remaining undo moves, tips already seen and preferences (language, music, effects, vibration, symbols on colours, reminder) are saved in the app's local storage until they are deleted. They may be included in Android's automatic backup to the user's Google account. No account. Alfa Slab One and Signika fonts under the SIL Open Font License 1.1; boats by Kenney and textures by Poly Haven under the CC0 licence. Full policy: <a href="../darsena/en/" target="_blank" rel="noopener">privacy/darsena/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad shows the right move or gives 5 more undo moves. Between levels, every two levels, a full-screen ad may appear, never during play, never less than three minutes after the previous one and never in the first two days of use. No in-app purchases. In the EU, EEA, United Kingdom and Switzerland consent to ads is requested with Google's form and can be changed or withdrawn from the "Ad consent" item in Settings.</p>
+    </section>
+
+    <section class="app-card" id="dontcall">
+      <h2>Don't Call! <span class="tag">net.iappscl.dontcall</span></h2>
+      <p>Call blocking app: automatically filters foreign or non-local numbers according to rules set by the user.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">Call screening role<br><span style="font-size:.72rem">(CallScreeningService)</span></td><td>To assess every incoming call (prefix, line type, rules set) and decide whether to block it. Calls from numbers in the contacts never reach the app: Android always lets them ring and the app does not read the contacts. The assessment takes place entirely on the device: the caller's number is never sent to external servers.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>To show the notification of a blocked call.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Blocking rules, list of manually blocked numbers, history of blocked calls: all saved locally, never sent anywhere.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>Premium is unlocked only by watching a video ad, for 24 hours. No in-app purchases: the app does not process payment data.</p>
+    </section>
+
+    <section class="app-card" id="dont-peek">
+      <h2>Don't Peek! <span class="tag">net.iappscl.dontpeek</span></h2>
+      <p>Anti-spy check: it looks on the phone for known spy apps (public Echap list, CC BY 4.0), hidden apps with powerful access, accessibility, device administrators and notification access; it shows a score, a permission map, a guide with useful numbers and prepares a help message with the location. The check is done only on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>To choose the useful numbers for the country you are in and to add the location to the help message, which opens in your SMS app and which you send yourself. Never in the background, never sent by us.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>An alert, during the 24 hours of automatic checking, if a new app with powerful access appears.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK, RECEIVE_BOOT_COMPLETED</td><td>Automatic check every 3 hours (WorkManager), only if activated with the video.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Check results and history, contacts chosen for the help message (picked with Android's picker, without the contacts permission) and settings: all saved locally, excluded from backup, never sent anywhere.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — banner and rewarded video</span></div>
+      <p>An optional video turns on automatic checking and the history for 24 hours; the basic check is always free. No in-app purchases: the app does not process payment data.</p>
+    </section>
+
+    <section class="app-card" id="dont-touch">
+      <h2>Don't Touch! <span class="tag">net.iappscl.donttouch</span></h2>
+      <p>Anti-theft alarm for the phone: it sounds if someone moves it, pulls it out of a pocket or unplugs the charger; it is switched off with the PIN or the fingerprint.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">RECORD_AUDIO</td><td>Only to record the voice message for the custom sound, if you choose it, after tapping "Record". The voice message stays on the phone and is not sent to anyone.</td></tr>
+        <tr><td class="perm-name">FOREGROUND_SERVICE<br><span style="font-size:.72rem">(SPECIAL_USE)</span></td><td>To keep the alarm listening with the screen off, with a notification always visible while it is armed.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>To show the notification of the alarm when armed or sounding.</td></tr>
+        <tr><td class="perm-name">USE_BIOMETRIC</td><td>To switch off the alarm with the fingerprint; recognition is done by Android and the app does not see the fingerprint.</td></tr>
+        <tr><td class="perm-name">VIBRATE, WAKE_LOCK</td><td>Alarm vibration and keeping the phone awake while the alarm is armed.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Cryptographic hash of the PIN, voice message or custom sound file and settings: all saved locally, excluded from backup, never sent anywhere. Sensor data is read only while the alarm is armed and is not saved.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — banner and rewarded video</span></div>
+      <p>An optional video unlocks all the alarm sounds for 24 hours. No in-app purchases: the app does not process payment data.</p>
+    </section>
+
+    <section class="app-card" id="flipper">
+      <h2>Flipper <span class="tag">net.iappscl.flipper</span></h2>
+      <p>Pinball with three Art Deco tables (Grand Hotel, Ocean Liner, Skyscraper), designed for a phone held upright. Each table has three "acts" leading to multiball; a swing band plays live and shots in time with the music count double. There is a daily challenge that is the same for everyone. Tables, graphics and music are created on the phone, with no server.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily challenge reminder, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Table records, unlocked tables, daily challenges played, day streaks, tips already seen and preferences (language, music, effects, vibration, nudge by shaking the phone, reminder) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. If nudging by shaking the phone is on, the accelerometer is read during the game and the values are neither saved nor sent. No account. The Limelight and Josefin Sans fonts are included in the app under the SIL Open Font License 1.1. Full policy: <a href="../flipper/en/" target="_blank" rel="noopener">privacy/flipper/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad gives an extra ball at the end of a game (once per game) or opens a locked table immediately and permanently. When leaving the end-of-game screen, once every two games, a full-screen ad may appear, never during play, never less than three minutes after the previous one and never in the first days of use. No in-app purchases. In the EU, EEA, United Kingdom and Switzerland consent to ads is requested with Google's form and can be changed or withdrawn from the "Ad consent" item in Settings.</p>
+    </section>
+
+    <section class="app-card" id="future-bricks">
+      <h2>Future Bricks <span class="tag">net.iappscl.bricks</span></h2>
+      <p>Futuristic action game in which you break walls of coloured bricks with a ball: the ball takes the colour of the last brick broken and smashes those of the same colour in a chain, with plasma shots, lasers, flying enemies and variants such as portals and black holes. Five worlds of 12 walls, a Wall of the day that is the same for everyone and an Endless mode. Walls, graphics and music are created on the phone, with no server.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the Wall of the day reminder, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Completed walls with stars and scores, unlocked worlds, walls of the day played, day streaks, Endless records, tips already seen and preferences (language, music, effects, vibration, reminder) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account. The Tomorrow and Exo 2 fonts are included in the app under the SIL Open Font License 1.1. Full policy: <a href="../future-bricks/en/" target="_blank" rel="noopener">privacy/future-bricks/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad gives an extra ball when you run out (once per game) or opens a world immediately and permanently. After the Wall of the day and every three walls won a full-screen ad may appear, never during play, never less than three minutes after the previous one and never in the first days of use. No in-app purchases. In the EU, EEA, United Kingdom and Switzerland consent to ads is requested with Google's form and can be changed or withdrawn from the "Ad consent" item in Settings.</p>
+    </section>
+
+    <section class="app-card" id="galva">
+      <h2>Galva <span class="tag">net.iappscl.galva</span></h2>
+      <p>Battery charge alarm: it sounds when the charge reaches the chosen level (for example 80%), when the battery is low or too hot; it records charging sessions and estimates the battery's real capacity.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>Persistent notification of the Sentinel and alarm alerts; requested after a notice. Without the permission the alarms still sound.</td></tr>
+        <tr><td class="perm-name">FOREGROUND_SERVICE<br>FOREGROUND_SERVICE_SPECIAL_USE</td><td>Sentinel: a foreground service, turned on and off by the user, that listens to the system's battery events so the alarms can sound even with the app closed. Before it is turned on the app shows a notice.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To turn the Sentinel back on after a reboot, only if the user had turned it on.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>Vibration during alarms, if chosen.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads and the consent form.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Levels, temperatures, charging sessions, capacity estimates and settings are saved in the app's private storage and excluded from Android's automatic backup; they are deleted from Settings &gt; Clear all history. The CSV export is a file the user saves wherever they like through Android's file picker. No account, no server of our own.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — interstitial and rewarded video</span></div>
+      <p>The app is free and has no banners: a full-screen ad may appear when the details of a charging session are closed (never during an alarm) and an optional video unlocks the history export. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="gravix">
+      <h2>Gravix <span class="tag">net.iappscl.gravix</span></h2>
+      <p>Space arcade game: with a star shield that circles a planet you block meteorites and avoid flying saucers. It keeps a local leaderboard of the best games.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">BILLING</td><td>Declared by the Google Play Billing library; no in-app purchases are offered.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Scores, records and the names entered in the leaderboard, together with language, sound and music, are saved in the app's local storage until they are reset in Settings or the app is uninstalled. They may be included in Android's automatic backup to the user's Google account. No account.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>Levels 1-3 are free; watching a video ad unlocks all levels and removes the other ads for 24 hours. An optional video lets you continue a finished game. A full-screen ad may appear between games, never during play and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="gymatomy">
+      <h2>Gymatomy <span class="tag">net.iappscl.gymatomy</span></h2>
+      <p>A 3D human body with muscles: tap a muscle and see what it does and which exercises train it; 59 exercises with the main and secondary muscles highlighted, animations, tips and mistakes to avoid, and 8 workout plans. The models (BodyParts3D, CC BY-SA 2.1 JP; Z-Anatomy, CC BY-SA 4.0; head from Human Base Meshes, Blender Foundation, CC0) are included in the app and drawn on the phone. An informational tool, not medical advice.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The 3D body and the exercises do not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+        <tr><td class="perm-name">&lt;queries&gt; net.iappscl.body3d</td><td>Only to know whether 3D-Body is installed when "3D-Body" is tapped; the app does not read the list of other apps.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>The chosen language and the acknowledgement of the health warning are saved in the app's local storage until the app data is cleared or the app is uninstalled. They may be included in Android's automatic backup to the user's Google account. No account and no server.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>The 3D body, the exercises and two workout plans are free; the other six plans are unlocked for 24 hours by watching a video ad. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="inlay">
+      <h2>Inlay <span class="tag">net.iappscl.inlay</span></h2>
+      <p>Block puzzle with wooden tiles: you drag pieces onto an 8×8 board and fill rows and columns to clear them. Endless classic game, a Workshop with levels to beat by freeing golden nails and a daily challenge that is the same for everyone. Pieces, graphics and music are created on the phone, with no server.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily challenge reminder, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Records, Workshop level, daily challenges played, day streaks, games in progress, tips already seen and preferences (language, music, effects, vibration, reminder) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account. The Zilla Slab and Work Sans fonts are included in the app under the SIL Open Font License 1.1. Full policy: <a href="../inlay/en/" target="_blank" rel="noopener">privacy/inlay/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad gives one more undo move, two hammers or three pieces that fit, to continue the game. At the end of a game and every two Workshop levels beaten a full-screen ad may appear, never during play, never less than three minutes after the previous one and never in the first two days of use. No in-app purchases. In the EU, EEA, United Kingdom and Switzerland consent to ads is requested with Google's form and can be changed or withdrawn from the "Ad consent" item in Settings.</p>
+    </section>
+
+    <section class="app-card" id="kepla">
+      <h2>Kepla <span class="tag">net.iappscl.kepla</span></h2>
+      <p>3D atlas of the solar system for study: the Sun, eight planets, the Moon and five dwarf planets with surfaces, inner layers and main moons; real positions of the planets on any date (JPL/NASA orbital elements), comparison of two bodies on the same scale and ten-question quizzes. Textures (Solar System Scope, CC BY 4.0; NASA, public domain), data and texts are included in the app and work without internet.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The atlas, the data and the quiz do not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Added by the AdMob library; with requests tagged as directed to children they are not used for personalised ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Language, view options, the last position of the journey and the quiz streak record are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account and no server. The Sora and Chakra Petch fonts are included under the SIL Open Font License 1.1, the three.js 3D engine under the MIT licence.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The app is free. In the quiz an optional video ad saves your streak of right answers after a mistake. A full-screen ad may appear only during breaks (quiz finished, return to the journey after studying), never in the first two days of use, never less than three minutes after the previous one and at most three times per session. Since the app may also be used by children at school, ad requests are tagged as directed to children and under the age of consent, with content suitable for everyone: no personalised ads. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="labyrinth">
+      <h2>Labyrinth <span class="tag">net.iappscl.labyrinth</span></h2>
+      <p>The ball-in-a-maze game: you tilt the phone and the ball rolls to the exit, avoiding the holes. Five regions of the ancient Mediterranean with 12 mazes each, with sand, marble, water currents, gates, darkness and a Minotaur chasing the ball, plus a maze of the day that is the same for everyone. Mazes, graphics and music are created on the phone, with no server.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the maze of the day reminder, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Completed mazes with stars and times, unlocked regions, mazes of the day played, day streaks, tips already seen and preferences (language, music, effects, vibration, controls, sensitivity, golden thread, reminder) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. With tilt control the gravity sensor is read during the game and the values are neither saved nor sent; the sensor requires no permissions. No account. The Marcellus and Karla fonts are included in the app under the SIL Open Font License 1.1. Full policy: <a href="../labyrinth/en/" target="_blank" rel="noopener">privacy/labyrinth/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad shows the way to the exit for 10 seconds ("Ariadne's thread") or opens a locked region immediately and permanently. After the maze of the day and every three completed mazes a full-screen ad may appear, never during play, never less than three minutes after the previous one and never in the first days of use. No in-app purchases. In the EU, EEA, United Kingdom and Switzerland consent to ads is requested with Google's form and can be changed or withdrawn from the "Ad consent" item in Settings.</p>
+    </section>
+
+    <section class="app-card" id="legami">
+      <h2>Legami <span class="tag">net.iappscl.legami</span></h2>
+      <p>Word game in Italian: five clues and a hidden word that links them all. A new game every day, the same for everyone, plus free practice. It keeps the day streak and statistics on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>To load ads and to download the updated list of games from the CLSoft website: it is simply the reading of a file, without sending any user data.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily reminder, if the user turns it on. It can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after the phone restarts.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For key vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+      <p>A game result is shared only if the user taps "Share": the app passes the text to the app chosen by the user and does not send it to any server.</p>
+
+      <h3>What stays on the device</h3>
+      <p>Games played, streaks, statistics and preferences (language, theme, reminder, vibration) are saved in the app's local storage until the app data is cleared or the app is uninstalled. They may be included in Android's automatic backup to the user's Google account. No account.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad reveals a letter, gives a second chance or unlocks a past day that was not played. After the game of the day and now and then during practice a full-screen ad may appear, never during play and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="lumen">
+      <h2>Lumen <span class="tag">net.iappscl.lumen</span></h2>
+      <p>A puzzle of light and music: you rotate mirrors and prisms to guide coloured beams onto the crystals, and every solution plays a melody. 240 levels in 20 constellations and a daily challenge that is the same for everyone. Levels and music are created on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For touch vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Solved levels with stars and solutions (for the Gallery), daily challenges, day streaks, hints, unlocked constellations and preferences (language, music, effects, vibration) are saved in the app's local storage until the app data is cleared or the app is uninstalled. They may be included in Android's automatic backup to the user's Google account. No account. The Bricolage Grotesque font is included in the app under the SIL Open Font License 1.1. Full policy: <a href="../lumen/en/" target="_blank" rel="noopener">privacy/lumen/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad gives 3 extra hints or permanently unlocks a new constellation (the first two are open). After the daily challenge and now and then between levels a full-screen ad may appear, never during play and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="nimbora">
+      <h2>Nìmbora <span class="tag">net.iappscl.nimbora</span></h2>
+      <p>Real-time strategy game: floating islands linked by bridges, kingdoms to conquer by sending soldiers from one island to another, towers, crystal mines and spells. A Campaign of 4 regions with 10 battles each, a Battle of the day that is the same for everyone and a custom Skirmish. Maps, opponents and music are created on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily reminder, only if the user turns it on in Settings.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Battles won with stars and times, unlocked regions, battles of the day, day streaks, Skirmish results and preferences (language, music, effects, vibration, reminder, soldiers to send) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account. The Cinzel and Alegreya Sans fonts are included in the app under the SIL Open Font License 1.1; the Moon map is by the NASA Scientific Visualization Studio, in the public domain. Full policy: <a href="../nimbora/en/" target="_blank" rel="noopener">privacy/nimbora/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad opens a Campaign region immediately and permanently, gives a rematch with reinforcements after a defeat, or 5 crystals when they run out during a battle. After the Battle of the day and every two finished battles a full-screen ad may appear, never during a battle and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="notifibuster">
+      <h2>NotifiBuster <span class="tag">net.iappscl.notifibuster</span></h2>
+      <p>Notification archive: it saves the incoming notifications on the phone (app, sender, text, time), shows messages deleted or edited by the sender and, if you turn it on, catches notifications always or during quiet hours, removing them from the shade and showing them later in a summary. Everything stays on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">BIND_NOTIFICATION_LISTENER_SERVICE</td><td>Notification access, granted by the user in Android settings: to read and save notifications on the phone and, with catching on, remove them from the shade at the chosen times. Calls, alarms, navigation and persistent notifications are never caught.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>Summary of the caught notifications at the chosen times.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the summary time after a reboot.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Text of the saved notifications, conversations and settings (quiet hours, excluded apps, summary times): all saved locally for the chosen period, excluded from backup, never sent anywhere. Ads never receive the content of notifications.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — banner and rewarded video</span></div>
+      <p>An optional video turns on search across all messages and the export of conversations for 24 hours; reading messages is always free. No in-app purchases: the app does not process payment data.</p>
+    </section>
+
+    <section class="app-card" id="numaze">
+      <h2>Numaze <span class="tag">net.iappscl.numaze</span></h2>
+      <p>Maths game: on a grid of operations you trace a path to reach the target number. A new grid every day, the same for everyone, plus levels and a timed challenge. It keeps the day streak, the level and statistics on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily reminder, if the user turns it on. It can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after the phone restarts.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For touch vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+      <p>A game result is shared only if the user taps "Share": the app passes the text to the app chosen by the user and does not send it to any server.</p>
+
+      <h3>What stays on the device</h3>
+      <p>Games played, level, hints, streaks, statistics and preferences (language, theme, reminder, vibration) are saved in the app's local storage until the app data is cleared or the app is uninstalled. They may be included in Android's automatic backup to the user's Google account. No account. Full policy: <a href="../numaze/en/" target="_blank" rel="noopener">privacy/numaze/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad gives more hints, 15 extra seconds in the timed challenge or unlocks a past day that was not played. After the game of the day and now and then between levels or challenges a full-screen ad may appear, never during play and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="ochre">
+      <h2>Ochre <span class="tag">net.iappscl.ochre</span></h2>
+      <p>A puzzle of coloured sand in glass hourglasses: you pour the layers from one hourglass to another and flip the hourglasses, which reverses the order of the layers, until each colour is in a single one. A level-based journey in six desert stages and a daily challenge that is the same for everyone. Levels, graphics and music are created on the phone, with no server.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily challenge reminder, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Level reached, stars, daily challenges played, day streaks, games in progress, tips already seen and preferences (language, music, effects, vibration, reminder, symbols on colours, hint arrows) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account. The El Messiri and Nunito fonts are included in the app under the SIL Open Font License 1.1; music and effects are synthesised by the app. Full policy: <a href="../ochre/en/" target="_blank" rel="noopener">privacy/ochre/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad shows the right move (hint), gives five more undo moves or adds an empty hourglass. Every two levels beaten a full-screen ad may appear, never during play, never less than three minutes after the previous one and never in the first two days of use. No in-app purchases. In the EU, EEA, United Kingdom and Switzerland consent to ads is requested with Google's form and can be changed or withdrawn from the "Ad consent" item in Settings.</p>
+    </section>
+
+    <section class="app-card" id="onetool">
+      <h2>OneTool <span class="tag">net.iappscl.onetool</span></h2>
+      <p>A collection of practical tools (compass, spirit level, heart rate monitor, sound level meter, magnifier, mirror, flashlight and more).</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">CAMERA</td><td>Used in real time only by the tools that need it (magnifier, mirror, flashlight, QR scanner, heart rate monitor). The image is processed on screen and neither saved nor transmitted, unless the user chooses to save a shot.</td></tr>
+        <tr><td class="perm-name">RECORD_AUDIO</td><td>Used only by the sound level meter, to measure the sound level in real time. The audio is neither recorded nor kept.</td></tr>
+        <tr><td class="perm-name">ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>Used only by the compass, altimeter and speedometer, while they are open.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>To alert you when a timer ends.</td></tr>
+        <tr><td class="perm-name">SCHEDULE_EXACT_ALARM</td><td>To trigger the timer at the exact time set.</td></tr>
+        <tr><td class="perm-name">WRITE_EXTERNAL_STORAGE</td><td>Android 9 and earlier only: to save the image of a generated QR code, if the user asks for it.</td></tr>
+      </table>
+       The heart rate monitor is not a medical device: the reading is only indicative and must not be used for diagnosis or treatment.
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>Temporarily unlocks the additional tools besides the compass, which is free by default.</p>
+    </section>
+
+    <section class="app-card" id="pulsix">
+      <h2>Pulsix <span class="tag">net.iappscl.pulsix</span></h2>
+      <p>Rhythm action game: a steel ball races along the rails of a factory and you make it jump and glide in time with the music. A Journey of 5 worlds with 8 tracks each, a Track of the day that is the same for everyone and an Endless mode. Music and courses are created on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily reminder, only if the user turns it on in Settings.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Track stars, unlocked worlds, tracks of the day, day streaks, records and preferences (language, music, effects, vibration, reminder, timing calibration) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account. The Chakra Petch font is included in the app under the SIL Open Font License 1.1. Full policy: <a href="../pulsix/en/" target="_blank" rel="noopener">privacy/pulsix/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad lets you continue a run after a fall or permanently opens the next world of the Journey. After the Track of the day and now and then between tracks a full-screen ad may appear, never during play and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="recplay">
+      <h2>Rec&amp;Play <span class="tag">net.iappscl.recplay</span></h2>
+      <p>Records a series of taps and swipes made on the screen and replays them in a customisable loop (number of rounds or continuous repetition, wait between gestures, repetition of a single gesture with swipes that can get longer).</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">Accessibility service<br><span style="font-size:.72rem">(AccessibilityService)</span></td><td>Used only to perform the recorded taps and swipes and to show the floating control panel and the numbered markers over other apps. The app does not read the screen content, does not watch what you type and does not collect or transmit this information. The service must be enabled by the user in Android settings and can be turned off at any time.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">BILLING</td><td>Only to recognise any Premium obtained in the past through Google Play; the app offers no purchases.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Recorded sequences (screen coordinates, durations, waits, names) and settings are saved in the app's private storage. Android's automatic backup may include them in the backup of the user's Google account, under the user's control. No account, no server of our own.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>The app is free; Settings are Premium and are unlocked for 24 hours by watching a video ad. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="relaxx">
+      <h2>Relaxx <span class="tag">net.iappscl.relaxx</span></h2>
+      <p>Relaxing music and nature sounds generated (synthesised) in real time on the device, with mixer, playlists and listening with the screen off. No streaming, no use of the microphone, no recording.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. Listening does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">FOREGROUND_SERVICE<br>FOREGROUND_SERVICE_MEDIA_PLAYBACK</td><td>To keep playing with the screen off or with the app in the background.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>To show the notification with the playback controls.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK</td><td>To prevent the audio from stopping with the screen off.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Playlists (names and tracks), mixer volumes, sounds turned on, repeat, language and theme are saved in the app's local storage until the app data is cleared or the app is uninstalled. They may be included in Android's automatic backup to the user's Google account. No account.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>The first 2 music tracks and the first 2 sounds are free; all the others are unlocked for 24 hours by watching a video ad. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="retina">
+      <h2>Retina <span class="tag">net.iappscl.retina</span></h2>
+      <p>WiFi network analyser: it finds the devices connected to the network, shows nearby networks and channels, measures the signal room by room and the download and upload speed, with ping and router and DNS times. The Sentinel, if turned on by the user, alerts you when a new device joins.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>To query the devices on the local network, for the speed test started by the user (test data with speed.cloudflare.com, which only sees the IP address), the ads and the consent form.</td></tr>
+        <tr><td class="perm-name">ACCESS_WIFI_STATE<br>CHANGE_WIFI_STATE<br>CHANGE_WIFI_MULTICAST_STATE</td><td>Data of the connected network, search for nearby networks on request, listening for names announced on the local network (Bonjour/mDNS).</td></tr>
+        <tr><td class="perm-name">NEARBY_WIFI_DEVICES</td><td>From Android 13, to see nearby networks for the channels; declared "never used for location".</td></tr>
+        <tr><td class="perm-name">ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>Up to Android 12 required by the system to see nearby networks; from Android 13 optional, only to read the name of the connected network. The location is neither read nor saved, never in the background.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>New device alert, only with the Sentinel on.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>Vibration while measuring the signal, if chosen.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Network devices (with the names given by the user), room measurements, speed test results and settings are saved in the app's private storage and excluded from Android's automatic backup; they can be deleted in Settings. No account, no server of our own.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — interstitial and rewarded video</span></div>
+      <p>The app is free and has no banners: a full-screen ad may appear when returning to the main screen from a section (never in the first two days, at most one every 3 minutes) and an optional video opens the deep scan for 24 hours. No in-app purchases.</p>
+    </section>
+    <section class="app-card" id="roadia">
+      <h2>Roadia <span class="tag">net.iappscl.roadia</span></h2>
+      <p>A car driving game: with the on-screen steering wheel (or by tilting the phone), the accelerator and the brake you cross five regions (Coast, Hills, Alpine pass, Woods, Canyon) in 30 stages, among traffic, pedestrians, animals, hazards and breakdowns, plus a road of the day with medals. Roads and music are created on the phone, with no server.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the road of the day reminder, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Completed stages with stars and records, unlocked stages, unlocked and chosen cars, roads of the day played with medals, tips already seen and preferences (language, music, effects, vibration, steering, reminder) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. With tilt steering the gravity sensor is read during the game and the values are neither saved nor sent; the sensor requires no permissions. No account. The Racing Sans One and Overpass fonts are included in the app under the SIL Open Font License 1.1; the 3D models are by Grab3D, Kenney, Quaternius, Poly Haven and Croomfolk (CC0) and the camels by Poly by Google (CC-BY 3.0). Full policy: <a href="../roadia/en/" target="_blank" rel="noopener">privacy/roadia/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad fills the tank, repairs a flat tyre, puts you back on the road after a crash, lets you try a car from the garage for one stage or opens a locked stage immediately and permanently. Between stages, every two stages, and when returning to the menu at the end of a stage a full-screen ad may appear, never while driving, never less than three minutes after the previous one and never in the first days of use. No in-app purchases. In the EU, EEA, United Kingdom and Switzerland consent to ads is requested with Google's form and can be changed or withdrawn from the "Ad consent" item in Settings.</p>
+    </section>
+
+    <section class="app-card" id="salvacena">
+      <h2>Salva Cena <span class="tag">net.iappscl.salvacena</span></h2>
+      <p>Recipes based on the ingredients available, the number of diners and calories, with pantry and expiry dates. Full policy: <a href="../salvacena/en/">privacy/salvacena/en</a>.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>To alert you about pantry products that are about to expire.</td></tr>
+        <tr><td class="perm-name">INTERNET</td><td>Only to load ads.</td></tr>
+      </table>
+      <p>No camera or microphone permission: the photo of the receipt and the dictation of ingredients go through the system apps. The receipt is read on the device (Google ML Kit) and the photo is deleted immediately afterwards.</p>
+
+      <h3>What stays on the device</h3>
+      <p>Ingredients, personal recipes, pantry products with expiry dates and settings, saved locally. The basic catalogue is included in the app and needs no connection. "Generate with AI" passes the request to the AI assistant chosen by the user, only when the button is tapped.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>The video unlocks the full catalogue, the pantry and the personal archives for 24 hours, instead of the free sample.</p>
+    </section>
+
+    <section class="app-card" id="slotrace">
+      <h2>SlotRace <span class="tag">net.iappscl.slotrace</span></h2>
+      <p>The slot car racing game: you hold the button on the controller to accelerate and release it to brake, without flying off the track in the bends, against three opponents driven by the game. Five rooms with 6 tracks each, four cars to unlock with stars and a lap of the day that is the same for everyone. Tracks, graphics and music are created on the phone, with no server.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the evening reminder of the lap of the day, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Tracks raced with stars and best times, unlocked cars, laps of the day played with medals, day streaks, tips already seen and preferences (language, music, effects, vibration, reminder) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account. The Righteous and Barlow fonts are included in the app under the SIL Open Font License 1.1; music and effects are created by the game on the spot. Full policy: <a href="../slotrace/en/" target="_blank" rel="noopener">privacy/slotrace/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad lets you try a still-locked car for one race or repeat a lost race with a boosted magnet. Between races, every two races, and when returning to the menu after a race a full-screen ad may appear, never during a race, never less than three minutes after the previous one and never in the first two days of use. No in-app purchases. In the EU, EEA, United Kingdom and Switzerland consent to ads is requested with Google's form and can be changed or withdrawn from the "Ad consent" item in Settings.</p>
+    </section>
+
+    <section class="app-card" id="tripfriend">
+      <h2>Trip Friend <span class="tag">net.iappscl.tripfriend</span></h2>
+      <p>Compares routes with the weather forecast along the way, shows weather forecasts, remembers where you parked and reminds you of vehicle deadlines (vehicle tax, insurance, inspection, servicing) and documents (identity card, passport, driving licence and others). It suggests round trips with stops and places to see and offers weather and Sun and Moon widgets for the Home screen.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Weather, maps, routes, place search, fuel prices and ads.</td></tr>
+        <tr><td class="perm-name">ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>To start from where you are, local weather, saving the parking spot, nearby fuel stations and services.</td></tr>
+        <tr><td class="perm-name">ACCESS_BACKGROUND_LOCATION</td><td>Only if you turn on automatic saving: to save the parking spot when the vehicle's Bluetooth disconnects, even with the app closed.</td></tr>
+        <tr><td class="perm-name">FOREGROUND_SERVICE_LOCATION</td><td>Only when you start recording a route yourself: to keep tracking the location with the screen off, with a persistent notification.</td></tr>
+        <tr><td class="perm-name">BLUETOOTH_CONNECT</td><td>To list paired devices and recognise when the vehicle's one connects or disconnects.</td></tr>
+        <tr><td class="perm-name">CAMERA</td><td>To take the photo of the parking spot.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>Parking saved, end of parking time, vehicle and document deadlines.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule deadline alerts after the phone restarts.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Vehicles with their deadlines and registration data, documents, parking spots with notes and photos, histories, routes, trip suggestions, saved places, the widgets' place and last weather, and settings are saved in the app's local storage. No account and no server. To get forecasts, routes, maps and prices the app sends only the coordinates of the places concerned directly to the public services used (MET Norway, NOAA, Environment Canada, Bright Sky, MeteoAlarm, which only receives the country, OpenStreetMap, Photon, OSRM, Valhalla, Overpass, Wikipedia/Wikidata/Wikimedia Commons, MIMIT fuel prices; Open-Meteo only if you enter your own commercial key; Google Maps only if you open a place in Maps): details are in the <a href="../tripfriend/en/" target="_blank" rel="noopener">full Trip Friend privacy policy</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>Free: route with 2 stops, current weather, parking, vehicles, deadlines and documents; the rest (unlimited stops, full weather, histories, "Take me there", automatic saving via Bluetooth, language, theme and icons) is unlocked for 24 hours by watching a video ad. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="trovauto">
+      <h2>TrovAuto <span class="tag">net.iappscl.trovauto</span></h2>
+      <p>Saves the car's location when the phone disconnects from the vehicle's Bluetooth, so you can easily find it later.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">BLUETOOTH_CONNECT</td><td>To read the name and category of the Bluetooth device that has just disconnected, so as to recognise only audio/car devices (car kits, car radios) and ignore the others (e.g. headphones used at home).</td></tr>
+        <tr><td class="perm-name">ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>To determine the car's location at the moment the Bluetooth disconnects.</td></tr>
+        <tr><td class="perm-name">ACCESS_BACKGROUND_LOCATION</td><td>To save the location even when the app is not open in the foreground, since the Bluetooth disconnection usually happens with the app closed.</td></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>To show the "Car location saved" confirmation notification.</td></tr>
+        <tr><td class="perm-name">CAMERA</td><td>Only for Premium users who choose to add a parking photo to a saved location; requested only the first time this feature is used.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>The saved location (or the location history, for Premium users), any parking photos and manually added notes are saved locally on the device. No account, no location sent anywhere.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>Premium (opening in Maps, history, photos and notes) is unlocked for 24 hours by watching a video ad. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="typespring">
+      <h2>Typespring <span class="tag">net.iappscl.typespring</span></h2>
+      <p>Text shortcuts: you type a short code in any app and Typespring replaces it with the full text prepared by the user, with date, time, fields to fill in and choices.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">Accessibility service<br><span style="font-size:.72rem">(AccessibilityService)</span></td><td>Used only to read the field being typed in, recognise the codes and replace them with the shortcut text. It does not read the rest of the screen, always skips password fields and excluded apps, and does not save or transmit what you type. Before activation the app shows a notice; the service must be enabled by the user in Android settings and can be turned off at any time.</td></tr>
+        <tr><td class="perm-name">App visibility<br><span style="font-size:.72rem">(queries LAUNCHER)</span></td><td>To show the installed apps when choosing those in which nothing should be replaced.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads and the consent form.</td></tr>
+        <tr><td class="perm-name">AD_ID</td><td>Only for AdMob ads.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Shortcuts, folders, settings, excluded apps and counters are saved in the app's private storage and excluded from Android's automatic backup. The shortcut backup is a file the user saves wherever they like through Android's file picker. No account, no server of our own.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — banner, interstitial and rewarded video</span></div>
+      <p>The app is free: a banner at the bottom of the main screen, a full-screen ad every 4 new shortcuts and an optional video to save the shortcut backup. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="vitrea">
+      <h2>Vitrea <span class="tag">net.iappscl.vitrea</span></h2>
+      <p>A logic puzzle designed like a Gothic stained-glass window: each row, column and coloured pane takes exactly one gem, and two gems never touch. Six windows of 12 panels each, a Window of the day that is the same for everyone and a Workshop with size and difficulty of your choice. The puzzles are included in the app; graphics and music are created on the phone.</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">POST_NOTIFICATIONS</td><td>For the daily reminder, only if the user turns it on.</td></tr>
+        <tr><td class="perm-name">RECEIVE_BOOT_COMPLETED</td><td>To reschedule the reminder after a reboot.</td></tr>
+        <tr><td class="perm-name">VIBRATE</td><td>For in-game vibration, which can be turned off in Settings.</td></tr>
+        <tr><td class="perm-name">INTERNET<br>ACCESS_NETWORK_STATE</td><td>Only to load ads. The game itself does not use the network.</td></tr>
+        <tr><td class="perm-name">AD_ID<br>ACCESS_ADSERVICES_*</td><td>Only for AdMob ads.</td></tr>
+        <tr><td class="perm-name">WAKE_LOCK<br>FOREGROUND_SERVICE</td><td>Added by the AdMob library for its internal tasks; the app does not use them.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Solved panels with stars and times, unlocked windows, windows of the day, day streaks, remaining hints, Workshop results, the game in progress and preferences (language, music, effects, vibration, reminder, automatic X marks, timer) are saved in the app's local storage until they are reset or the app data is cleared. They may be included in Android's automatic backup to the user's Google account. No account. The Cormorant Garamond and Alegreya Sans fonts are included in the app under the SIL Open Font License 1.1. Full policy: <a href="../vitrea/en/" target="_blank" rel="noopener">privacy/vitrea/en</a>.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video and full-screen ads</span></div>
+      <p>The game is free. An optional video ad gives 3 hints when you have run out, repairs the window after three cracks (once per puzzle) or opens a window immediately and permanently. After the Window of the day and every three finished puzzles a full-screen ad may appear, never during play, never in the first four panels and never in the first days of use. No in-app purchases.</p>
+    </section>
+
+    <section class="app-card" id="xmeteo">
+      <h2>x̄Meteo <span class="tag">net.iappscl.xmeteo</span></h2>
+      <p>Weather app with current, hourly and 7-day forecasts, aggregated from several public sources (MET Norway, NOAA, Environment Canada, Bright Sky/DWD; Open-Meteo only with the user's own commercial key); location search with Photon (OpenStreetMap).</p>
+
+      <h3>Permissions and what they are for</h3>
+      <table class="perm">
+        <tr><th>Permission</th><th>Use</th></tr>
+        <tr><td class="perm-name">ACCESS_COARSE_LOCATION</td><td>To determine the approximate current location in order to show the local weather. The location is neither recorded nor sent anywhere else: it is used only to query the weather sources and is kept on the device.</td></tr>
+        <tr><td class="perm-name">INTERNET</td><td>To download weather data from the sources chosen in the settings.</td></tr>
+      </table>
+
+      <h3>What stays on the device</h3>
+      <p>Settings (units, appearance, active sources), manually saved locations and the last resolved location (also used by the Home screen widget). No account, no synchronisation with servers of our own.</p>
+
+      <h3>Monetisation</h3>
+      <div class="pill-row"><span class="pill warm">Google AdMob — rewarded video</span></div>
+      <p>Watching a video ad temporarily unlocks the Premium features (multiple sources, extended forecasts, customisation). No in-app purchases.</p>
+    </section>
+    <hr class="rule">
+
+    <section id="terze-parti">
+      <h2>Third-party services</h2>
+      <p>The apps that show ads use <strong>Google AdMob</strong>, which may collect advertising identifiers and usage data according to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>. On first launch, where required by law (European Union, EEA, United Kingdom and Switzerland), a consent form (Google User Messaging Platform) is shown to choose your preferences on personalised advertising. Your choices can be changed or withdrawn at any time from the <strong>"Ad consent"</strong> item in the Settings of each app, which reopens the same form. Without the go-ahead from the form the app does not load ads.</p>
+      <p>Some apps include the <strong>Google Play Billing</strong> library, but none offers in-app purchases: Premium is unlocked only by watching a video ad, for 24 hours. The library remains included only to recognise any Premium obtained in the past through Google Play; the apps neither see nor store payment data.</p>
+      <p>None of the apps in the suite uses analytics, tracking services or advertising SDKs other than those listed here.</p>
+    </section>
+
+    <section id="basi">
+      <h2>Legal bases and transfers</h2>
+      <ul>
+        <li><strong>Data that stays on the device</strong> (content, settings, histories): we do not receive or process it; the user manages it on their own phone.</li>
+        <li><strong>Advertising (Google AdMob)</strong>: in the European Union, the EEA, the United Kingdom and Switzerland, personalised ads and the use of the advertising ID are based on the user's <strong>consent</strong> (Art. 6(1)(a) GDPR and Art. 122 of the Italian Privacy Code). For non-personalised ads, measurement and fraud prevention, Google may rely on <strong>legitimate interest</strong> (Art. 6(1)(f) GDPR), which you can object to from the same form. Google acts as an independent controller for the data it collects.</li>
+        <li><strong>Emails received</strong>: used only to reply (Art. 6(1)(b) and 6(1)(f) GDPR) and kept for as long as needed to handle the request.</li>
+      </ul>
+      <p><strong>Transfers outside the EU</strong>: Google may also process advertising data in the United States, on the basis of the European Commission's adequacy decision on the EU-U.S. Data Privacy Framework, in which Google LLC participates, and of standard contractual clauses.</p>
+    </section>
+
+      <h2 id="diritti">Rights, retention and complaints</h2>
+      <ul>
+        <li>The data generated by using the app (settings, saved content) stays on the device and is deleted when the app is uninstalled.</li>
+        <li>None of the apps requires creating an account: there is no user profile on a server to request or delete.</li>
+        <li>Under Articles 15-22 GDPR you can request access to your data, rectification, erasure, restriction of processing and portability, and object to processing based on legitimate interest. Consent to ads is withdrawn from the "Ad consent" item in the app's Settings, as easily as it was given; withdrawal does not make the processing carried out before it unlawful.</li>
+        <li>Anyone who believes that the processing breaches the law can lodge a complaint with the Italian Data Protection Authority (<strong>Garante per la protezione dei dati personali</strong>, <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>) or with the supervisory authority of the country where they live.</li>
+      </ul>
+    </section>
+
+    <section id="minori">
+      <h2>Children</h2>
+      <p>The apps in the suite are not directed at children under 14 and do not knowingly collect data about them. In Italy 14 is the minimum age to consent to online services on one's own (Art. 2-quinquies of the Italian Privacy Code); in other EU countries it can be up to 16: below that age consent to personalised ads must be given by the holder of parental responsibility.</p>
+    </section>
+
+    <section id="modifiche">
+      <h2>Changes to this policy</h2>
+      <p>This page may be updated if the apps or the third-party services used change; the date at the top is updated at every revision.</p>
+    </section>
+
+    <section id="contatti">
+      <h2>Contact</h2>
+      <div class="contact-box">
+        <p style="margin:0; color:var(--text-2)">For questions about this policy or about data processing in any of the CLSoft apps:</p>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:clsoft73@gmail.com">clsoft73@gmail.com</a></dd>
+        </dl>
+      </div>
+    </section>
+    <section id="titolare">
+      <h2>Data controller</h2>
+      <p>The data controller is Luigi Casella, an independent developer who publishes the apps under the CLSoft brand. To contact him, use the email in the <a href="#contatti">Contact</a> section above. No data protection officer (DPO) has been appointed, as one is not required for this type of processing.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="page">
+  CLSoft - Independent apps
+</footer>
+
+<script src="../dashboard.js"></script>
+</body>
+</html>
