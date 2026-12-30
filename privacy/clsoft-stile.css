@@ -1,0 +1,88 @@
+/* 30/12/2026: informative sulla privacy (generale e delle app) con lo stile della home e del catalogo CLSoft:
+   sempre scure, riflesso blu in alto, schede grafite arrotondate a 18 px, accento arancio, carattere Chakra Petch.
+   Lo collega nav.pl dopo gli altri fogli di stile; cambia solo l'aspetto, i testi restano quelli delle pagine. */
+
+/* ---------------------------------------------------------------- colori: quelli del catalogo, anche col telefono in tema chiaro */
+:root:root:root:root:root:root:root {
+  color-scheme: dark;
+  --d-bg: #0E1014; --d-glow: #18243A; --d-surface: #171A20; --d-surface2: #1F232B; --d-stroke: #272C36;
+  --d-text: #ECEEF2; --d-muted: #8C94A3; --d-accent: #FF8A2A; --d-accent-soft: rgba(255, 138, 42, .16);
+  --bg: #0E1014; --surface: #171A20; --surface-2: #1F232B; --border: #272C36;
+  --text: #ECEEF2; --text-2: #A7AEBB; --text-3: #8C94A3;
+  --accent: #FF8A2A; --accent-ink: #FFAA62; --warm: #FFB547; --warm-bg: rgba(255, 181, 71, .14); --code-bg: #1F232B;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+html { background: #0E1014 !important; }
+body {
+  background: linear-gradient(180deg, #18243A 0, #0E1014 520px) fixed #0E1014 !important;
+  color: #ECEEF2 !important;
+  font-family: "Chakra Petch", system-ui, sans-serif !important; font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+body :is(h1, h2, h3, h4, p, li, td, th, dt, dd, code, small, strong, b, em, a, span, div, button) { font-family: inherit !important; }
+a { color: #FF8A2A; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+strong, b { color: #ECEEF2; font-weight: 700; }
+::selection { background: rgba(255, 138, 42, .35); }
+
+/* ---------------------------------------------------------------- informative delle app: la pagina diventa una scheda */
+body:not(:has(.shell)) { max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
+.pwrap { max-width: 808px; margin: 0 auto; padding: 48px 24px 64px; }
+.pwrap > .site-head { margin-bottom: 26px; }
+.pcard {
+  background: #171A20; border: 1px solid #272C36; border-radius: 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  padding: 28px 30px 34px; line-height: 1.65; min-width: 0;
+}
+.pcard h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: -.01em; color: #ECEEF2; }
+.pcard h2 { color: #8C94A3; border-left-color: #FF8A2A; }
+.pcard p, .pcard li, .pcard td { color: #C9CED7; }
+.pcard th { background: #1F232B; color: #ECEEF2; }
+.pcard th, .pcard td { border-color: #272C36 !important; }
+.pcard .updated { color: #8C94A3; }
+.pcard .lang-switch a { background: #1F232B; border-color: #272C36; color: #ECEEF2; }
+.pcard .lang-switch a:hover { border-color: #FF8A2A; color: #FF8A2A; text-decoration: none; }
+@media (max-width: 800px) {
+  .pwrap { padding: 44px 12px 32px; }
+  .pwrap > .site-head { margin-bottom: 20px; }
+  .pcard { padding: 22px 18px 28px; }
+}
+
+/* ---------------------------------------------------------------- informativa generale */
+body:has(.shell) header.top { border-bottom: 0; padding: 48px 24px 26px; margin-bottom: 8px; }
+body:has(.shell) header.top .inner { display: block; }
+body:has(.shell) header.top .site-head { margin-bottom: 30px; }
+body:has(.shell) .ptitle h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: -.01em; margin: 0; line-height: 1.2; }
+body:has(.shell) .ptitle .sub { color: #8C94A3; font-size: 1rem; margin-top: 4px; }
+body:has(.shell) .updated { display: block; margin-top: 14px; color: #8C94A3; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; white-space: normal; }
+body:has(.shell) .intro p.lede { font-size: 1.15rem; font-weight: 600; line-height: 1.5; color: #ECEEF2; }
+body:has(.shell) section > h2 {
+  font-size: .82rem; text-transform: uppercase; letter-spacing: .14em; color: #8C94A3;
+  padding-left: 12px; border-left: 3px solid #FF8A2A; line-height: 1.3; margin: 0 0 16px;
+}
+body:has(.shell) .app-card, body:has(.shell) .contact-box {
+  background: #171A20; border: 1px solid #272C36; border-radius: 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+body:has(.shell) .app-card { padding: 24px 26px 8px; }
+body:has(.shell) .app-card > h2 {
+  font-size: 1.2rem; text-transform: none; letter-spacing: -.01em; color: #ECEEF2;
+  padding-left: 0; border-left: 0; flex-wrap: wrap; row-gap: 6px;
+}
+body:has(.shell) .app-card .tag {
+  background: rgba(255, 138, 42, .16); color: #FF8A2A; border: 0; border-radius: 99px;
+  font-size: .7rem; font-weight: 600; letter-spacing: .02em; padding: 2px 9px;
+}
+body:has(.shell) .app-card h3 { font-size: .75rem; letter-spacing: .14em; color: #8C94A3; font-weight: 700; }
+body:has(.shell) table.perm th { color: #8C94A3; border-bottom-color: #272C36; }
+body:has(.shell) table.perm td { border-bottom-color: #272C36; }
+body:has(.shell) table.perm td.perm-name { color: #FFAA62; font-size: .8rem; font-weight: 600; }
+body:has(.shell) .pill { background: #1F232B; border-color: #272C36; color: #A7AEBB; font-weight: 600; }
+body:has(.shell) .pill.warm { background: rgba(255, 181, 71, .14); color: #FFB547; }
+body:has(.shell) nav.toc .label { color: #8C94A3; letter-spacing: .14em; font-weight: 700; }
+body:has(.shell) nav.toc a { color: #A7AEBB; }
+body:has(.shell) nav.toc a:hover { background: #1F232B; color: #ECEEF2; text-decoration: none; }
+body:has(.shell) footer.page { border-top: 1px solid #272C36; color: #8C94A3; }
+@media (max-width: 860px) {
+  body:has(.shell) header.top { padding: 44px 24px 18px; }
+  body:has(.shell) header.top .site-head { margin-bottom: 22px; }
+  body:has(.shell) .app-card { padding: 20px 18px 6px; }
+}
