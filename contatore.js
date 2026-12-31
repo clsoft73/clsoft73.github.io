@@ -5,7 +5,7 @@
 // Sotto c'è count.js di GoatCounter (licenza ISC, da https://gc.zgo.at/count.js) copiato qui,
 // così le pagine non caricano script da altri siti.
 ;(function() {
-	var CODICE = ''
+	var CODICE = 'clsoft73'
 	window.goatcounter = window.goatcounter || {}
 	if (CODICE && location.hostname === 'clsoft73.github.io')
 		window.goatcounter.endpoint = 'https://' + CODICE + '.goatcounter.com/count'
